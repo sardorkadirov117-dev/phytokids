@@ -1,6 +1,0 @@
-[build]
-  publish = "."
-  command = "echo ok"
-
-[functions]
-  directory = "netlify/functions"
