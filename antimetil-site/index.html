@@ -1,0 +1,1424 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antimetil — Oshqozonda yengillik uchun tabiiy vosita</title>
+    <meta name="description" content="Antimetil — Oshqozonda yengillik uchun tabiiy vosita va mahsulotlar katalogi" />
+    <meta property="og:title" content="Antimetil — Oshqozonda yengillik uchun tabiiy vosita" />
+    <meta property="og:description" content="Antimetil — Oshqozonda yengillik uchun tabiiy vosita va mahsulotlar katalogi" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+        :root {
+            --primary-green: #1E8F4E;
+            --light-green: #E8F5E9;
+            --accent-orange: #FF8C00;
+            --accent-yellow: #FFD700;
+            --accent-blue: #2980b9;
+            --text-dark: #333333;
+            --text-light: #FFFFFF;
+            --bg-white: #FFFFFF;
+            --benefit-bg: #E8F5E9;
+            --usage-bg: #FFF9E6;
+            --composition-bg: #F0F0F0;
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-green);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: var(--bg-white);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary-green);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            gap: 3px;
+            background: var(--light-green);
+            border-radius: 50px;
+            padding: 3px;
+        }
+        .lang-btn {
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 7px 14px;
+            border-radius: 50px;
+            cursor: pointer;
+            color: var(--primary-green);
+            transition: 0.25s;
+            line-height: 1;
+        }
+        .lang-btn.active {
+            background: var(--primary-green);
+            color: #fff;
+        }
+        .lang-btn:hover:not(.active) {
+            background: #d5ead9;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px;
+        }
+
+        .menu-btn span {
+            display: block;
+            width: 30px;
+            height: 3px;
+            background-color: var(--primary-green);
+            transition: 0.3s;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 250px;
+            height: 100vh;
+            background-color: var(--primary-green);
+            padding: 100px 20px 20px 20px;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+            transition: right 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+            z-index: 999;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar a {
+            display: block;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            transition: color 0.2s;
+        }
+
+        .sidebar a:hover {
+            color: var(--accent-yellow);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .hero-slider {
+            background: linear-gradient(135deg, #1E8F4E 0%, #11532D 100%);
+            color: var(--text-light);
+            padding: 50px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .slider-text {
+            flex: 1;
+            min-width: 300px;
+            max-width: 550px;
+        }
+
+        .slider-text h1 {
+            font-size: 38px;
+            margin: 0 0 20px 0;
+            line-height: 1.2;
+            color: var(--text-light);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .slider-text p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #E2F3E8;
+        }
+
+        .slider-badge {
+            display: inline-block;
+            background-color: var(--accent-orange);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(255,140,0,0.3);
+        }
+
+        .slider-image-container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .slider-img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 15px 20px rgba(0,0,0,0.3));
+        }
+
+        .why-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-section .section-title {
+            text-align: center;
+            color: var(--primary-green);
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .why-section .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 16px;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            align-items: start;
+        }
+
+        .why-card {
+            background: var(--bg-white);
+            border-radius: 20px;
+            padding: 25px 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .why-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .why-card .icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .why-card h4 {
+            color: var(--primary-green);
+            margin: 0 0 10px 0;
+            font-size: 20px;
+        }
+
+        .why-card .short-desc {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        .why-card .full-desc {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.4s ease, margin 0.4s ease;
+            margin-top: 0;
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            pointer-events: none;
+        }
+
+        .why-card:hover .full-desc {
+            max-height: 200px;
+            opacity: 1;
+            margin-top: 15px;
+            pointer-events: auto;
+        }
+
+        .products-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .products-title {
+            text-align: center;
+            color: var(--primary-green);
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .products-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--bg-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        .card-image-box {
+            width: 100%;
+            height: 250px;
+            padding: 20px;
+            box-sizing: border-box;
+            background: radial-gradient(circle, #ffffff 60%, #f7f9f7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            color: var(--primary-green);
+            font-size: 22px;
+            margin: 0 0 12px 0;
+            font-weight: 700;
+        }
+
+        .card-desc {
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .info-block {
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .info-block:last-child {
+            margin-bottom: 0;
+        }
+        .info-block .info-title {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .info-block.benefit,
+        .info-block.usage {
+            cursor: default;
+        }
+
+        .info-block .short-desc {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .info-block .full-desc {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.4s ease, margin 0.4s ease;
+            margin-top: 0;
+            color: #444;
+            font-size: 14px;
+            line-height: 1.6;
+            pointer-events: none;
+        }
+
+        .card:hover .info-block.benefit .full-desc,
+        .card:hover .info-block.usage .full-desc {
+            max-height: 200px;
+            opacity: 1;
+            margin-top: 10px;
+            pointer-events: auto;
+        }
+
+        .info-block.composition p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        .info-block.benefit {
+            background-color: var(--benefit-bg);
+            border-left: 4px solid #2E7D32;
+        }
+        .info-block.benefit .info-title {
+            color: #1B5E20;
+        }
+
+        .info-block.composition {
+            background-color: var(--composition-bg);
+            border-left: 4px solid #999;
+        }
+        .info-block.composition .info-title {
+            color: #555;
+        }
+
+        .info-block.usage {
+            background-color: var(--usage-bg);
+            border-left: 4px solid #F5C518;
+        }
+        .info-block.usage .info-title {
+            color: #B8860B;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .card-btn {
+            background-color: var(--accent-orange);
+            color: var(--text-light);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255,140,0,0.2);
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .card-btn:hover {
+            background-color: #E67E22;
+            box-shadow: 0 6px 14px rgba(255,140,0,0.3);
+        }
+
+        /* Comments Section Styles */
+        .comments-section {
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .comments-card {
+            background-color: var(--bg-white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border: 1px solid rgba(30, 143, 78, 0.1);
+        }
+        .comments-title {
+            text-align: center;
+            color: var(--primary-green);
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        .comments-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        .comment-form {
+            background: #F9FDF9;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #d5ead9;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d5ead9;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            box-sizing: border-box;
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(30,143,78,0.1);
+        }
+        .star-rating {
+            display: flex;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 24px;
+            color: #ddd;
+        }
+        .star-rating .star.active {
+            color: var(--accent-yellow);
+        }
+        .submit-comment-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .submit-comment-btn:hover {
+            background: #166d3a;
+            transform: translateY(-2px);
+        }
+        .empty-comments {
+            text-align: center;
+            padding: 40px 20px;
+            background: #F4FBF4;
+            border-radius: 16px;
+            border: 2px dashed rgba(30,143,78,0.2);
+            color: #555;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .comment-item {
+            background: #F9FDF9;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #e2f3e8;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .comment-author {
+            font-weight: 700;
+            color: var(--primary-green);
+            font-size: 16px;
+        }
+        .comment-date {
+            font-size: 12px;
+            color: #888;
+        }
+        .comment-text {
+            color: #444;
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .delete-comment {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .delete-comment:hover {
+            background: #fecaca;
+        }
+
+        /* Telegram & Website Buttons */
+        .telegram-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #0088cc 0%, #229ED9 100%);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            box-shadow: 0 6px 20px rgba(34, 158, 217, 0.35);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .telegram-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(34, 158, 217, 0.5);
+        }
+
+        .site-btn-orange {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #FF9800 0%, #E65100 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            white-space: nowrap;
+        }
+        .site-btn-orange:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 18px rgba(255, 152, 0, 0.6);
+        }
+
+        .site-btn-pink {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #FF6B8B 0%, #C2185B 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            box-shadow: 0 4px 12px rgba(232, 67, 147, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            white-space: nowrap;
+        }
+        .site-btn-pink:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 18px rgba(232, 67, 147, 0.6);
+        }
+
+        footer {
+            background-color: #11532D;
+            color: var(--text-light);
+            padding: 50px 20px;
+            text-align: center;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+            margin-top: 50px;
+        }
+
+        footer h3 {
+            margin-top: 0;
+            color: var(--accent-yellow);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            margin: 10px 0;
+            font-size: 16px;
+            color: #E2F3E8;
+        }
+
+        .footer-accent {
+            color: var(--accent-yellow);
+            font-weight: bold;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: block;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 8% auto;
+            padding: 25px 30px;
+            border-radius: 20px;
+            max-width: 440px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            transform: scale(0.7);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .modal h3 {
+            color: var(--primary-green);
+            margin-top: 0;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .modal .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--light-green);
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin: 8px 0;
+            word-break: break-all;
+        }
+
+        .modal .contact-item span.label {
+            font-weight: 600;
+            color: var(--primary-green);
+            min-width: 90px;
+        }
+
+        .modal .contact-item a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .modal .contact-item a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Antimetil</a>
+        <div class="header-right">
+            <div class="lang-switch">
+                <button type="button" id="lang-uz" class="lang-btn active" onclick="setLang('uz')">UZ</button>
+                <button type="button" id="lang-ru" class="lang-btn" onclick="setLang('ru')">RU</button>
+            </div>
+            <button class="menu-btn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" onclick="toggleMenu()">&times;</button>
+        <a href="#main-slide" onclick="toggleMenu()">О линейке</a>
+        <a href="#why" onclick="toggleMenu()">Почему мы?</a>
+        <a href="#catalog" onclick="toggleMenu()">Продукты</a>
+        <a href="#comments-section" onclick="toggleMenu()">Отзывы</a>
+        <a href="#contacts" onclick="toggleMenu()">Контакты</a>
+    </div>
+
+    <section class="hero-slider" id="main-slide">
+        <div class="slider-text">
+            <span class="slider-badge">Натуральный выбор</span>
+            <h1>Линейка Антиметил — Легкость в желудке каждый день</h1>
+            <p>Три специализированные формы выпуска на основе стандартизированного экстракта имбиря. Разработаны специально для обеспечения идеального комфорта пищеварения как у взрослых, так и у самых маленьких членов семьи в любых жизненных ситуациях.</p>
+        </div>
+        <div class="slider-image-container">
+            <img src="tilman4.png" alt="Все продукты Антиметил" class="slider-img" onerror="this.src='https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=500&auto=format&fit=crop&q=60';">
+        </div>
+    </section>
+
+    <!-- Секция "Почему именно мы?" с оригинальными эмодзи-стикерами -->
+    <section class="why-section" id="why">
+        <h2 class="section-title">Почему выбирают Антиметил?</h2>
+        <p class="section-subtitle">Четыре причины доверять нашей продукции</p>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="icon">🌿</div>
+                <h4>Натуральный состав</h4>
+                <p class="short-desc">Только стандартизированный экстракт имбиря без ГМО.</p>
+                <div class="full-desc">Мы используем экстракт корня имбиря с гарантированным содержанием 10% гингерола — активного вещества, эффективность которого подтверждена исследованиями.</div>
+            </div>
+            <div class="why-card">
+                <div class="icon">👶</div>
+                <h4>Безопасность для всех</h4>
+                <p class="short-desc">Подходит для детей с 3 лет и беременных.</p>
+                <div class="full-desc">Все формы выпуска прошли клинический контроль. Отсутствие сахара и искусственных красителей делает продукт максимально безопасным.</div>
+            </div>
+            <div class="why-card">
+                <div class="icon">📦</div>
+                <h4>Удобные форматы</h4>
+                <p class="short-desc">Жевательные пастилки, сироп и таблетки — на любой случай.</p>
+                <div class="full-desc">Вы можете выбрать формат, который идеально подходит для вашего образа жизни: пастилки для дороги, сироп для детей, таблетки для ежедневного приёма.</div>
+            </div>
+            <div class="why-card">
+                <div class="icon">🔬</div>
+                <h4>Научный подход</h4>
+                <p class="short-desc">Разработано совместно с гастроэнтерологами.</p>
+                <div class="full-desc">Каждая формула создана на основе современных научных данных о фитотерапии и проверена в лабораторных условиях. Стабильное качество в каждой партии.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section" id="catalog">
+        <h2 class="products-title">Наши продукты</h2>
+        <p class="products-subtitle">Выберите подходящий формат для вашего комфорта</p>
+        
+        <div class="grid">
+            <!-- Карточка 1 -->
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="antimetil1.png" alt="Антиметил, жевательные пастилки" class="card-image" onerror="this.src='https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=500&auto=format&fit=crop&q=60';">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Антиметил, жевательные пастилки</h3>
+                    <div class="card-desc">
+                        <div class="info-block benefit">
+                            <div class="info-title">Способствует</div>
+                            <p class="short-desc">Устраняет тошноту и дискомфорт в желудке.</p>
+                            <div class="full-desc">Устранению тошноты и дискомфорта в желудке во время путешествий, улучшению пищеварения, снятию чувства тяжести.</div>
+                        </div>
+                        <div class="info-block composition">
+                            <div class="info-title">Состав</div>
+                            <p>Стандартизированный экстракт корня имбиря (10% гингерола), лимонная кислота, сорбит, стеарат магния, ароматизатор лимонный (натуральный). Не содержит сахара.</p>
+                        </div>
+                        <div class="info-block usage">
+                            <div class="info-title">Применение</div>
+                            <p class="short-desc">По 1–2 пастилки по мере необходимости.</p>
+                            <div class="full-desc">Взрослым и детям старше 6 лет: по 1–2 пастилки по мере необходимости, медленно рассасывать. Не превышать 6 пастилок в сутки.</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="card-btn">Приобрести</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="antimetil2.png" alt="Антиметил жидкая форма" class="card-image" onerror="this.src='https://images.unsplash.com/photo-1550572017-edd951b55104?w=500&auto=format&fit=crop&q=60';">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Антиметил, жидкая форма</h3>
+                    <div class="card-desc">
+                        <div class="info-block benefit">
+                            <div class="info-title">Способствует</div>
+                            <p class="short-desc">Быстрое облегчение тошноты и вздутия.</p>
+                            <div class="full-desc">Быстрому облегчению симптомов тошноты, вздутия и дискомфорта в желудке. Идеально подходит для детей и взрослых.</div>
+                        </div>
+                        <div class="info-block composition">
+                            <div class="info-title">Состав</div>
+                            <p>Стандартизированный экстракт имбиря (жидкий), мятное масло, очищенная вода, лимонная кислота, сорбат калия (консервант). Без сахара.</p>
+                        </div>
+                        <div class="info-block usage">
+                            <div class="info-title">Применение</div>
+                            <p class="short-desc">По 1 мерной ложке (5 мл) при признаках тошноты.</p>
+                            <div class="full-desc">Детям с 3 лет и взрослым: по 1 мерной ложке (5 мл) при первых признаках тошноты, при необходимости повторять каждые 4 часа. Не более 4 приёмов в сутки.</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="card-btn">Приобрести</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="antimetil3.png" alt="Антиметил таблетки" class="card-image" onerror="this.src='https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=500&auto=format&fit=crop&q=60';">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Антиметил, таблетки</h3>
+                    <div class="card-desc">
+                        <div class="info-block benefit">
+                            <div class="info-title">Способствует</div>
+                            <p class="short-desc">Снижает тошноту и дискомфорт в желудке.</p>
+                            <div class="full-desc">Уменьшению тошноты, рвоты и дискомфорта в желудке при токсикозе беременных, укачивании, после приёма пищи.</div>
+                        </div>
+                        <div class="info-block composition">
+                            <div class="info-title">Состав</div>
+                            <p>Экстракт имбиря (10% гингерола), микрокристаллическая целлюлоза, стеарат магния, диоксид кремния. Без ГМО и искусственных добавок.</p>
+                        </div>
+                        <div class="info-block usage">
+                            <div class="info-title">Применение</div>
+                            <p class="short-desc">По 1 таблетке 2–3 раза в день до еды.</p>
+                            <div class="full-desc">Взрослым и детям с 3 лет: по 1 таблетке 2–3 раза в день за 20 минут до еды или при появлении симптомов. Продолжительность приёма – по рекомендации врача.</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="card-btn">Приобрести</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОТСЕК ДЛЯ КОММЕНТАРИЕВ -->
+    <section class="comments-section" id="comments-section">
+        <div class="comments-card">
+            <h2 class="comments-title">Отзывы и комментарии</h2>
+            <p class="comments-subtitle">Поделитесь вашим мнением или задайте вопрос о продукте</p>
+
+            <form id="commentForm" class="comment-form" onsubmit="handleCommentSubmit(event)">
+                <div class="form-group">
+                    <label id="label-name">Ваше имя</label>
+                    <input type="text" id="commentName" class="form-control" placeholder="Введите ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <label id="label-rating">Оценка</label>
+                    <div class="star-rating" id="starRatingContainer">
+                        <span class="star active" data-value="1" onclick="setRating(1)">★</span>
+                        <span class="star active" data-value="2" onclick="setRating(2)">★</span>
+                        <span class="star active" data-value="3" onclick="setRating(3)">★</span>
+                        <span class="star active" data-value="4" onclick="setRating(4)">★</span>
+                        <span class="star active" data-value="5" onclick="setRating(5)">★</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label id="label-text">Ваш отзыв</label>
+                    <textarea id="commentText" class="form-control" rows="3" placeholder="Напишите ваш отзыв..." required></textarea>
+                </div>
+                <button type="submit" class="submit-comment-btn" id="submitCommentBtn">
+                    💬 Отправить отзыв
+                </button>
+            </form>
+
+            <div id="commentsList">
+                <!-- Сюда динамически добавляются комментарии -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Свяжитесь с нами</h3>
+            
+            <a href="https://t.me/arzonaptekabot" target="_blank" rel="noopener" class="telegram-btn">
+                🚀 Нажмите здесь для перехода в телеграм бот (@arzonaptekabot)
+            </a>
+
+            <div class="contact-item">
+                <span class="label">Instagram:</span>
+                <a href="https://www.instagram.com/anti.metil?igsh=bG0yM3M5ZGVkaXow" target="_blank" rel="noopener">@anti.metil</a>
+            </div>
+            <div class="contact-item">
+                <span class="label">Email:</span>
+                <a href="mailto:info@medmark.uz">info@medmark.uz</a>
+            </div>
+            <div class="contact-item">
+                <span class="label">Телефон 1:</span>
+                <a href="tel:+998909504555">+998 90 950 45 55</a>
+            </div>
+            <div class="contact-item">
+                <span class="label">Телефон 2:</span>
+                <a href="tel:+998977241272">+998 97 724 12 72</a>
+            </div>
+
+            <div style="margin-top: 12px; border-top: 1px dashed #d5ded7; padding-top: 10px;">
+                <p class="partner-subtitle" style="margin: 0 0 8px 0; font-size: 12px; color: #333; text-align: center; font-weight: 700;">
+                    🤝 Мы также сотрудничаем с нашими официальными партнёрами:
+                </p>
+                <div style="display: flex; gap: 8px; flex-direction: column;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; background: #fff8f0; padding: 8px 12px; border-radius: 10px; border: 1px solid #ffe0b2;">
+                        <div>
+                            <div style="font-size: 12px; font-weight: 700; color: #d35400;">Phytokids.uz</div>
+                            <div style="font-size: 11px; color: #666;">Детские витамины</div>
+                        </div>
+                        <a href="https://phytokids.uz" target="_blank" rel="noopener" class="site-btn-orange">
+                            Просмотр 🌿
+                        </a>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; background: #fff0f5; padding: 8px 12px; border-radius: 10px; border: 1px solid #ffc0cb;">
+                        <div>
+                            <div style="font-size: 12px; font-weight: 700; color: #c2185b;">Lactil.uz</div>
+                            <div style="font-size: 11px; color: #666;">Для мамы и малыша</div>
+                        </div>
+                        <a href="https://lactil.uz" target="_blank" rel="noopener" class="site-btn-pink">
+                            Просмотр 🌸
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <p style="margin-top: 12px; color: #888; font-size: 12px; text-align: center;">Нажмите на ссылку, чтобы перейти</p>
+        </div>
+    </div>
+
+    <footer id="contacts">
+        <h3>Контактная информация</h3>
+        <p> Наши контакты: <span class="footer-accent">+998 90 950 45 55, +998 97 724 12 72</span></p>
+        <p>Электронная почта: <span class="footer-accent"><a href="mailto:info@medmark.uz">info@medmark.uz</a></span></p>
+        <p id="footerPharmacyText">Спрашивайте продукцию «Тилман» в аптечной сети <span class="footer-accent">Arzon Apteka</span> и других аптеках города</p>
+        
+        <div style="margin: 20px 0; display: flex; justify-content: center; flex-wrap: wrap;">
+            <a href="https://t.me/arzonaptekabot" target="_blank" rel="noopener" class="telegram-btn" style="display:inline-flex; width: auto; padding: 12px 25px;">
+                🚀 Нажмите здесь для перехода в телеграм бот (@arzonaptekabot)
+            </a>
+        </div>
+
+        <div style="margin-top: 25px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 20px;">
+            <p style="margin-bottom: 12px; font-size: 15px; color: var(--accent-yellow); font-weight: 600;">🤝 Мы также сотрудничаем с нашими официальными партнёрами:</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; align-items: center;">
+                <a href="https://phytokids.uz" target="_blank" rel="noopener" class="site-btn-orange">
+                    🌿 Phytokids.uz — Детские витамины
+                </a>
+                <a href="https://lactil.uz" target="_blank" rel="noopener" class="site-btn-pink">
+                    🌸 Lactil.uz — Для мамы и малыша
+                </a>
+            </div>
+        </div>
+
+        <p style="margin-top: 30px; font-size: 13px; opacity: 0.7;">&copy; 2026 Antimetil. Все права защищены. Продукция компании Tilman.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("sidebar").classList.toggle("active");
+        }
+
+        var modal = document.getElementById("contactModal");
+        var btns = document.querySelectorAll(".card-btn");
+        var span = document.querySelector(".modal-close");
+
+        btns.forEach(function(btn) {
+            btn.addEventListener("click", function() {
+                modal.classList.add("show");
+            });
+        });
+
+        span.addEventListener("click", function() {
+            modal.classList.remove("show");
+        });
+
+        window.addEventListener("click", function(event) {
+            if (event.target == modal) {
+                modal.classList.remove("show");
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setLang('uz');
+        });
+
+        var currentRating = 5;
+        function setRating(rating) {
+            currentRating = rating;
+            var stars = document.querySelectorAll('#starRatingContainer .star');
+            stars.forEach(function(star, index) {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        /* ===== ОТЗЫВЫ: хранятся в Netlify (функция netlify/functions/comments.mjs) ===== */
+        var COMMENTS_API = '/api/comments';
+        var OWN_KEY = 'antimetil_my_comment_keys';   // ключи удаления СВОИХ отзывов (только в этом браузере)
+        var commentsCache = [];
+        var commentsReady = false;
+        var commentsError = false;
+
+        function getMyKeys() {
+            try { return JSON.parse(localStorage.getItem(OWN_KEY)) || {}; } catch (e) { return {}; }
+        }
+        function saveMyKeys(keys) {
+            try { localStorage.setItem(OWN_KEY, JSON.stringify(keys)); } catch (e) {}
+        }
+
+        function fetchComments() {
+            fetch(COMMENTS_API + '?t=' + Date.now())
+                .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+                .then(function(data) {
+                    commentsCache = data.comments || [];
+                    commentsReady = true;
+                    commentsError = false;
+                    loadComments();
+                })
+                .catch(function(err) {
+                    console.error(err);
+                    commentsError = true;
+                    loadComments();
+                });
+        }
+
+        function formatCommentDate(ts) {
+            return new Date(ts * 1000).toLocaleDateString(currentLang === 'uz' ? 'uz-UZ' : 'ru-RU', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+        }
+
+        function loadComments() {
+            var listEl = document.getElementById('commentsList');
+            if (!listEl) return;
+
+            if (commentsError) {
+                var errMsg = (currentLang === 'uz')
+                    ? "Izohlarni yuklab bo'lmadi. Keyinroq urinib ko'ring."
+                    : "Не удалось загрузить отзывы. Попробуйте позже.";
+                listEl.innerHTML = '<div class="empty-comments">⚠️ ' + errMsg + '</div>';
+                return;
+            }
+            if (!commentsReady) {
+                var loadMsg = (currentLang === 'uz') ? "Yuklanmoqda..." : "Загрузка отзывов...";
+                listEl.innerHTML = '<div class="empty-comments">⏳ ' + loadMsg + '</div>';
+                return;
+            }
+            if (commentsCache.length === 0) {
+                var noMsg = (currentLang === 'uz')
+                    ? "Hozircha izohlar yo'q. Birinchi bo'lib o'z fikringizni qoldiring!"
+                    : "Пока комментариев нет. Будьте первыми!";
+                listEl.innerHTML = '<div class="empty-comments">💬 ' + noMsg + '</div>';
+                return;
+            }
+
+            var myKeys = getMyKeys();
+            var deleteText = (currentLang === 'uz') ? "O'chirish" : "Удалить";
+            var html = '';
+            commentsCache.forEach(function(c) {
+                var starsHtml = '';
+                for (var i = 1; i <= 5; i++) {
+                    starsHtml += (i <= c.rating) ? '★' : '☆';
+                }
+                // Кнопка «Удалить» только у автора (у кого в браузере есть ключ этого отзыва)
+                var deleteBtn = myKeys[c.id]
+                    ? ' <button class="delete-comment" onclick="removeComment(\'' + c.id + '\')" style="margin-left: 8px;">' + deleteText + '</button>'
+                    : '';
+                html += '<div class="comment-item">' +
+                    '<div class="comment-header">' +
+                        '<div><span class="comment-author">' + escapeHtml(c.name) + '</span> <span style="color:#FFD700; margin-left:8px;">' + starsHtml + '</span></div>' +
+                        '<div><span class="comment-date">' + formatCommentDate(c.created) + '</span>' + deleteBtn + '</div>' +
+                    '</div>' +
+                    '<p class="comment-text">' + escapeHtml(c.text) + '</p>' +
+                '</div>';
+            });
+            listEl.innerHTML = html;
+        }
+
+        function handleCommentSubmit(e) {
+            e.preventDefault();
+            var name = document.getElementById('commentName').value.trim().slice(0, 50);
+            var text = document.getElementById('commentText').value.trim().slice(0, 1000);
+            if (!name || !text) return;
+
+            var btn = document.getElementById('submitCommentBtn');
+            btn.disabled = true;
+
+            fetch(COMMENTS_API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'add', name: name, text: text, rating: currentRating })
+            })
+            .then(function(r) { return r.json().then(function(d) { if (!r.ok) throw new Error(d.error || r.status); return d; }); })
+            .then(function(data) {
+                var keys = getMyKeys();
+                keys[data.comment.id] = data.deleteKey;   // секретный ключ знает только автор
+                saveMyKeys(keys);
+                document.getElementById('commentName').value = '';
+                document.getElementById('commentText').value = '';
+                setRating(5);
+                fetchComments();
+            })
+            .catch(function(err) {
+                console.error(err);
+                alert(currentLang === 'uz' ? "Yuborib bo'lmadi. Qayta urinib ko'ring." : "Не удалось отправить отзыв. Попробуйте ещё раз.");
+            })
+            .then(function() { btn.disabled = false; });
+        }
+
+        function removeComment(id) {
+            var keys = getMyKeys();
+            if (!keys[id]) return;
+            var msg = (currentLang === 'uz') ? "Izohni o'chirasizmi?" : "Удалить ваш отзыв?";
+            if (!confirm(msg)) return;
+
+            fetch(COMMENTS_API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'delete', id: id, key: keys[id] })
+            })
+            .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function() {
+                delete keys[id];
+                saveMyKeys(keys);
+                fetchComments();
+            })
+            .catch(function(err) {
+                console.error(err);
+                alert(currentLang === 'uz' ? "Faqat o'z izohingizni o'chirishingiz mumkin." : "Можно удалить только свой отзыв.");
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchComments();
+            setInterval(fetchComments, 30000);   // раз в 30 секунд подтягиваем новые отзывы
+        });
+
+        function escapeHtml(text) {
+            var map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+        }
+
+        var currentLang = 'ru';
+
+        var TRANSLATIONS = [
+            ["О линейке", "Liniya haqida"],
+            ["Почему мы?", "Nega biz?"],
+            ["Продукты", "Mahsulotlar"],
+            ["Отзывы", "Fikrlar"],
+            ["Контакты", "Kontaktlar"],
+
+            ["Натуральный выбор", "Tabiiy tanlov"],
+            ["Линейка Антиметил — Легкость в желудке каждый день", "Antimetil liniyasi — har kuni oshqozonda yengillik"],
+            ["Три специализированные формы выпуска на основе стандартизированного экстракта имбиря. Разработаны специально для обеспечения идеального комфорта пищеварения как у взрослых, так и у самых маленьких членов семьи в любых жизненных ситуациях.",
+             "Standartlashtirilgan zanjabil ekstrakti asosidagi uchta maxsus shakl. Kattalar va oilaning eng kichik a'zolari uchun har qanday hayotiy vaziyatda ideal hazm qilish komfortini ta'minlash uchun maxsus ishlab chiqilgan."],
+
+            ["Почему выбирают Антиметил?", "Nega Antimetilni tanlashadi?"],
+            ["Четыре причины доверять нашей продукции", "Mahsulotimizga ishonish uchun to'rt sabab"],
+            ["Натуральный состав", "Tabiiy tarkib"],
+            ["Только стандартизированный экстракт имбиря без ГМО.", "Faqat GMO'siz standartlashtirilgan zanjabil ekstrakti."],
+            ["Мы используем экстракт корня имбиря с гарантированным содержанием 10% гингерола — активного вещества, эффективность которого подтверждена исследованиями.",
+             "Biz tarkibida 10% gingerol kafolatlangan zanjabil ildizi ekstraktidan foydalanamiz — samaradorligi tadqiqotlar bilan tasdiqlangan faol modda."],
+            ["Безопасность для всех", "Hamma uchun xavfsizlik"],
+            ["Подходит для детей с 3 лет и беременных.", "3 yoshdan boshlab bolalar va homiladorlar uchun mos."],
+            ["Все формы выпуска прошли клинический контроль. Отсутствие сахара и искусственных красителей делает продукт максимально безопасным.",
+             "Barcha shakllar klinik nazoratdan o'tgan. Shakarsiz va sun'iy bo'yoqlarsiz tarkib mahsulotni maksimal darajada xavfsiz qiladi."],
+            ["Удобные форматы", "Qulay shakllar"],
+            ["Жевательные пастилки, сироп и таблетки — на любой случай.", "Chaynash pastillalari, sirop va tabletkalar — har qanday holat uchun."],
+            ["Вы можете выбрать формат, который идеально подходит для вашего образа жизни: пастилки для дороги, сироп для детей, таблетки для ежедневного приёма.",
+             "Hayot tarzingizga ideal mos keladigan shaklni tanlashingiz mumkin: yo'l uchun pastillalar, bolalar uchun sirop, kunlik qabul uchun tabletkalar."],
+            ["Научный подход", "Ilmiy yondashuv"],
+            ["Разработано совместно с гастроэнтерологами.", "Gastroenterologlar bilan birgalikda ishlab chiqilgan."],
+            ["Каждая формула создана на основе современных научных данных о фитотерапии и проверена в лабораторных условиях. Стабильное качество в каждой партии.",
+             "Har bir formula fitoterapiya haqidagi zamonaviy ilmiy ma'lumotlar asosida yaratilgan va laboratoriya sharoitida tekshirilgan. Har bir partiyada barqaror sifat."],
+
+            ["Наши продукты", "Bizning mahsulotlar"],
+            ["Выберите подходящий формат для вашего комфорта", "Komfortingiz uchun mos shaklni tanlang"],
+
+            ["Антиметил, жевательные пастилки", "Antimetil, chaynash pastillalari"],
+            ["Устраняет тошноту и дискомфорт в желудке.", "Ko'ngil aynishi va oshqozondagi noqulaylikni yo'qotadi."],
+            ["Устранению тошноты и дискомфорта в желудке во время путешествий, улучшению пищеварения, снятию чувства тяжести.",
+             "Sayohat paytida ko'ngil aynishi va oshqozondagi noqulaylikni yo'qotishga, hazm qilishni yaxshilashga, og'irlik hissini olib tashlashga yordam beradi."],
+            ["Стандартизированный экстракт корня имбиря (10% гингерола), лимонная кислота, сорбит, стеарат магния, ароматизатор лимонный (натуральный). Не содержит сахара.",
+             "Standartlashtirilgan zanjabil ildizi ekstrakti (10% gingerol), limon kislotasi, sorbit, magniy stearati, limon xushbo'ylantiruvchisi (tabiiy). Shakarsiz."],
+            ["По 1–2 пастилки по мере необходимости.", "Zaruratga ko'ra 1–2 pastilla."],
+            ["Взрослым и детям старше 6 лет: по 1–2 пастилки по мере необходимости, медленно рассасывать. Не превышать 6 пастилок в сутки.",
+             "Kattalar va 6 yoshdan oshgan bolalar uchun: zaruratga ko'ra 1–2 pastilla, sekin so'rish. Sutkasiga 6 pastilladan oshirmang."],
+
+            ["Антиметил, жидкая форма", "Antimetil, suyuq shakl"],
+            ["Быстрое облегчение тошноты и вздутия.", "Ko'ngil aynishi va shishishni tez yengillashtirish."],
+            ["Быстрому облегчению симптомов тошноты, вздутия и дискомфорта в желудке. Идеально подходит для детей и взрослых.",
+             "Ko'ngil aynishi, shishish va oshqozondagi noqulaylik belgilarini tez yengillashtirishga yordam beradi. Bolalar va kattalar uchun ideal."],
+            ["Стандартизированный экстракт имбиря (жидкий), мятное масло, очищенная вода, лимонная кислота, сорбат калия (консервант). Без сахара.",
+             "Standartlashtirilgan zanjabil ekstrakti (suyuq), yalpiz moyi, tozalangan suv, limon kislotasi, kaliy sorbati (konservant). Shakarsiz."],
+            ["По 1 мерной ложке (5 мл) при признаках тошноты.", "Ko'ngil aynishi belgilarida 1 o'lchov qoshiq (5 ml)."],
+            ["Детям с 3 лет и взрослым: по 1 мерной ложке (5 мл) при первых признаках тошноты, при необходимости повторять каждые 4 часа. Не более 4 приёмов в сутки.",
+             "3 yoshdan boshlab bolalar va kattalar uchun: ko'ngil aynishining dastlabki belgilarida 1 o'lchov qoshiq (5 ml), zarurat bo'lsa har 4 soatda takrorlang. Sutkasiga 4 martadan ko'p emas."],
+
+            ["Антиметил, таблетки", "Antimetil, tabletkalar"],
+            ["Снижает тошноту и дискомфорт в желудке.", "Ko'ngil aynishi va oshqozondagi noqulaylikni kamaytiradi."],
+            ["Уменьшению тошноты, рвоты и дискомфорта в желудке при токсикозе беременных, укачивании, после приёма пищи.",
+             "Homiladorlar toksikozida, karašishda, ovqatdan keyin ko'ngil aynishi, qayt qilish va oshqozondagi noqulaylikni kamaytirishga yordam beradi."],
+            ["Экстракт имбиря (10% гингерола), микрокристаллическая целлюлоза, стеарат магния, диоксид кремния. Без ГМО и искусственных добавок.",
+             "Zanjabil ekstrakti (10% gingerol), mikrokristall sellyuloza, magniy stearati, kremniy dioksidi. GMO'siz va sun'iy qo'shimchalarsiz."],
+            ["По 1 таблетке 2–3 раза в день до еды.", "Ovqatdan oldin kuniga 2–3 marta 1 tabletkadan."],
+            ["Взрослым и детям с 3 лет: по 1 таблетке 2–3 раза в день за 20 минут до еды или при появлении симптомов. Продолжительность приёма – по рекомендации врача.",
+             "Kattalar va 3 yoshdan boshlab bolalar uchun: ovqatdan 20 daqiqa oldin yoki belgilar paydo bo'lganda kuniga 2–3 marta 1 tabletkadan. Qabul davomiyligi – shifokor tavsiyasiga ko'ra."],
+
+            ["Способствует", "Yordam beradi"],
+            ["Состав", "Tarkibi"],
+            ["Применение", "Qo'llash"],
+            ["Приобрести", "Sotib olish"],
+
+            /* Comments section translations */
+            ["Отзывы и комментарии", "Fikrlar va izohlar"],
+            ["Поделитесь вашим мнением или задайте вопрос о продукте", "Mahsulot haqida o'z fikringizni bildiring yoki savol bering"],
+            ["Ваше имя", "Ismingiz"],
+            ["Введите ваше имя", "Ismingizni kiriting"],
+            ["Оценка", "Baholash"],
+            ["Ваш отзыв", "Sizning fikringiz"],
+            ["Напишите ваш отзыв...", "Fikringizni yozing..."],
+            ["💬 Отправить отзыв", "💬 Fikrni yuborish"],
+
+            ["Свяжитесь с нами", "Biz bilan bog'laning"],
+            ["🚀 Нажмите здесь для перехода в телеграм бот (@arzonaptekabot)", "🚀 Telegram botga o'tish uchun bu yerni bosing (@arzonaptekabot)"],
+            ["Instagram:", "Instagram:"],
+            ["Email:", "Email:"],
+            ["Телефон 1:", "Telefon 1:"],
+            ["Телефон 2:", "Telefon 2:"],
+            ["🤝 Мы также сотрудничаем с нашими официальными партнёрами:", "🤝 Biz hamkorlarimiz bilan hamkorlik qilamiz:"],
+            ["Детские витамины", "Bolalar uchun vitaminlar"],
+            ["Для мамы и малыша", "Ona va bola parvarishi"],
+            ["Просмотр 🌿", "Ko'rish 🌿"],
+            ["Просмотр 🌸", "Ko'rish 🌸"],
+            ["Нажмите на ссылку, чтобы перейти", "O'tish uchun havolani bosing"],
+
+            ["Контактная информация", "Kontakt ma'lumotlari"],
+            ["Наши контакты:", "Bizning kontaktlarimiz:"],
+            ["Электронная почта:", "Elektron pochta:"],
+            ["🌿 Phytokids.uz — Детские витамины", "🌿 Phytokids.uz — Bolalar vitaminlari"],
+            ["🌸 Lactil.uz — Для мамы и малыша", "🌸 Lactil.uz — Ona va bola parvarishi"],
+            ["© 2026 Antimetil. Все права защищены. Продукция компании Tilman.", "© 2026 Antimetil. Barcha huquqlar himoyalangan. Tilman kompaniyasi mahsuloti."]
+        ];
+
+        var RU2UZ = {}, UZ2RU = {};
+        TRANSLATIONS.forEach(function (p) { RU2UZ[p[0]] = p[1]; UZ2RU[p[1]] = p[0]; });
+
+        function translateDOM(targetLang) {
+            var map = (targetLang === 'uz') ? RU2UZ : UZ2RU;
+            var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+            var node;
+            while ((node = walker.nextNode())) {
+                var t = node.nodeValue;
+                var trimmed = t.trim();
+                if (trimmed && map[trimmed] !== undefined) {
+                    node.nodeValue = t.replace(trimmed, map[trimmed]);
+                }
+            }
+        }
+
+        function setLang(lang) {
+            if (lang === currentLang && document.documentElement.lang === lang) return;
+            translateDOM(lang);
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.title = (lang === 'uz')
+                ? "Antimetil — Oshqozonda yengillik uchun tabiiy vosita"
+                : "Антиметил - Натуральное средство для легкости в желудке";
+            var uzBtn = document.getElementById('lang-uz');
+            var ruBtn = document.getElementById('lang-ru');
+            if (uzBtn) uzBtn.classList.toggle('active', lang === 'uz');
+            if (ruBtn) ruBtn.classList.toggle('active', lang === 'ru');
+
+            // Update placeholders for comment form inputs
+            var commentNameInput = document.getElementById('commentName');
+            var commentTextInput = document.getElementById('commentText');
+            if (commentNameInput) {
+                commentNameInput.placeholder = (lang === 'uz') ? "Ismingizni kiriting" : "Введите ваше имя";
+            }
+            if (commentTextInput) {
+                commentTextInput.placeholder = (lang === 'uz') ? "Fikringizni yozing..." : "Напишите ваш отзыв...";
+            }
+
+            // Update footer pharmacy text with span tag
+            var footerPharmacyEl = document.getElementById('footerPharmacyText');
+            if (footerPharmacyEl) {
+                if (lang === 'uz') {
+                    footerPharmacyEl.innerHTML = '«Tilman» mahsulotlarini <span class="footer-accent">Arzon Apteka</span> dorixonalar tarmog\'ida va boshqa shahar dorixonalarida so\'rang';
+                } else {
+                    footerPharmacyEl.innerHTML = 'Спрашивайте продукцию «Тилман» в аптечной сети <span class="footer-accent">Arzon Apteka</span> и других аптеках города';
+                }
+            }
+            
+            loadComments();
+        }
+    </script>
+</body>
+</html>
